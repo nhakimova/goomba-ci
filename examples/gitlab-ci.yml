@@ -3,7 +3,7 @@ stages:
 
 build:
   stage: build
-  image: ghcr.io/<owner>/goomba-ghaction:latest
+  image: ghcr.io/Mindgamesnl/goomba-ci:latest
   variables:
     GOOMBA_SOURCE_DIR: .
     GOOMBA_PLATFORMS: linux,macos,windows

@@ -4,7 +4,7 @@ name: build
 
 steps:
   - name: goomba
-    image: ghcr.io/<owner>/goomba-ghaction:latest
+    image: ghcr.io/Mindgamesnl/goomba-ci:latest
     environment:
       GOOMBA_SOURCE_DIR: .
       GOOMBA_PLATFORMS: linux,macos,windows

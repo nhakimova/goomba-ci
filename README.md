@@ -1,4 +1,4 @@
-# Goomba GitHub Action
+# Goomba CI (github, gitlab, drone)
 
 Build Go projects with Goomba across platforms and architectures, including CGO builds, without installing Go.
 
@@ -72,7 +72,7 @@ name: build
 
 steps:
 	- name: goomba
-		image: ghcr.io/<owner>/goomba-ghaction:latest
+		image: ghcr.io/Mindgamesnl/goomba-ci:latest
 		environment:
 			GOOMBA_SOURCE_DIR: .
 			GOOMBA_PLATFORMS: linux,macos,windows
@@ -99,6 +99,6 @@ The container always runs Goomba with `--no-tui`.
 This repo includes a workflow that builds and pushes the Docker image to GHCR on every push to `main` and on version tags like `v1.2.3`:
 
 - Workflow: [.github/workflows/docker-publish.yml](.github/workflows/docker-publish.yml)
-- Image name: `ghcr.io/<owner>/<repo>`
+- Image name: `ghcr.io/Mindgamesnl/goomba-ci`
 
 Make sure the repository visibility and GHCR package permissions allow publishing with `GITHUB_TOKEN`.
