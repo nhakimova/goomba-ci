@@ -1,0 +1,13 @@
+stages:
+  - build
+
+build:
+  stage: build
+  image: ghcr.io/<owner>/goomba-ghaction:latest
+  variables:
+    GOOMBA_SOURCE_DIR: .
+    GOOMBA_PLATFORMS: linux,macos,windows
+    GOOMBA_ARCH: x64,arm64
+    GOOMBA_CGO_ENABLED: "true"
+  script:
+    - /entrypoint.sh

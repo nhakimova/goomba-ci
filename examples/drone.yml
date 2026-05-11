@@ -1,0 +1,14 @@
+kind: pipeline
+type: docker
+name: build
+
+steps:
+  - name: goomba
+    image: ghcr.io/<owner>/goomba-ghaction:latest
+    environment:
+      GOOMBA_SOURCE_DIR: .
+      GOOMBA_PLATFORMS: linux,macos,windows
+      GOOMBA_ARCH: x64,arm64
+      GOOMBA_CGO_ENABLED: "true"
+    commands:
+      - /entrypoint.sh

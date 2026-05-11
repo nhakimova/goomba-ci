@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  action-test:
+    name: Test Action (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: macos-latest
+            platform: macos
+          - os: windows-latest
+            platform: windows
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Goomba action
+        uses: ./
+        with:
+          source-dir: ./testdata/cgo-app
+          platforms: ${{ matrix.platform }}
+          arch: x64
+          cgo-enabled: true
+
+      - name: Verify output (macOS/Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "testdata/cgo-app/dist/${{ matrix.platform }}/x64/cgo-app"
+
+      - name: Verify output (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "testdata/cgo-app/dist/${{ matrix.platform }}/x64/cgo-app.exe")) {
+            throw "Output binary missing"
+          }
