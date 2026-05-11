@@ -40,7 +40,7 @@ runs:
       shell: pwsh
       run: |
         irm https://raw.githubusercontent.com/pixelib/goomba/refs/heads/main/install.ps1 | iex
-        "$env:USERPROFILE\.goomba\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+        "$env:LOCALAPPDATA\Programs\goomba" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
     - name: Build with Goomba (macOS/Linux)
       if: runner.os != 'Windows'
