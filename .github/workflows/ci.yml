@@ -36,12 +36,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f "testdata/cgo-app/dist/${{ matrix.platform }}/x64/cgo-app"
+          test -f "testdata/cgo-app/dist/${{ matrix.platform }}/amd64/cgo-app"
 
       - name: Verify output (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          if (-not (Test-Path "testdata/cgo-app/dist/${{ matrix.platform }}/x64/cgo-app.exe")) {
+          if (-not (Test-Path "testdata/cgo-app/dist/${{ matrix.platform }}/amd64/cgo-app.exe")) {
             throw "Output binary missing"
           }
